@@ -9,6 +9,8 @@ Este projeto utiliza o padrão de design **Composite** para gerenciar múltiplos
 - **Checkers Concretos (Leafs)**:
     - **EnchantChecker**: Validação baseada em dicionários do sistema (GNU Enchant).
     - **InflectorChecker**: Validação/Normalização baseada no Doctrine Inflector.
+    - **PortugueseRulesChecker**: Validação de regras da Reforma Ortográfica e convenções de pt_BR.
+    - **AmericanEnglishRulesChecker**: Validação de ortografia e capitalização padrão US English.
 
 ## Tecnologias
 - PHP 8.1+

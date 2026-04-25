@@ -5,6 +5,8 @@ namespace Giovani\Spelling;
 use Giovani\Spelling\Checkers\CompositeSpellingChecker;
 use Giovani\Spelling\Checkers\EnchantChecker;
 use Giovani\Spelling\Checkers\InflectorChecker;
+use Giovani\Spelling\Checkers\PortugueseRulesChecker;
+use Giovani\Spelling\Checkers\SimpleSpellingChecker;
 use Giovani\Spelling\Contracts\SpellingCheckerInterface;
 
 class SpellingFactory
@@ -18,6 +20,9 @@ class SpellingFactory
     public static function createDefault(array $additionalWords = []): SpellingCheckerInterface
     {
         $composite = new CompositeSpellingChecker();
+        
+        // Adiciona o verificador de regras básicas de português
+        $composite->addChecker(new PortugueseRulesChecker());
         
         // Adiciona o Inflector para normalização
         $composite->addChecker(new InflectorChecker());

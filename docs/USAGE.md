@@ -1,17 +1,20 @@
 # Guia de Uso
 
 ### Uso Simplificado (Recomendado)
-A `SpellingFactory` entrega um validador pronto com as melhores configurações padrão.
+A `SpellingFactory` entrega um validador pronto com as melhores configurações padrão para **Português Brasileiro**.
 
 ```php
 use Giovani\Spelling\SpellingFactory;
 
-// Cria o checker padrão (Inflector + Enchant pt_BR)
+// Cria o checker padrão (PortugueseRules + Inflector + Enchant pt_BR)
+// O PortugueseRulesChecker já valida automaticamente a Reforma Ortográfica.
 $checker = SpellingFactory::createDefault();
 
-if ($checker->isValid('computador')) {
+if ($checker->isValid('ideia')) { // true (pós-reforma)
     echo "Palavra válida!";
 }
+
+$checker->isValid('idéia'); // false (rejeitado pelas regras gramaticais)
 ```
 
 ### Com Palavras Customizadas
@@ -22,16 +25,19 @@ $checker = SpellingFactory::createDefault(['MinhaMarca', 'GeminiCLI']);
 ```
 
 ### Uso Avançado (Manual)
-Se precisar de controle total, monte seu próprio Composite:
+Se precisar de controle total ou suporte a outras línguas como **Inglês Americano**, monte seu próprio Composite:
 
 ```php
 use Giovani\Spelling\Checkers\CompositeSpellingChecker;
-use Giovani\Spelling\Checkers\SimpleSpellingChecker;
+use Giovani\Spelling\Checkers\AmericanEnglishRulesChecker;
 use Giovani\Spelling\Checkers\EnchantChecker;
 
 $composite = new CompositeSpellingChecker();
-$composite->addChecker(new SimpleSpellingChecker(['whitelist', 'ok']));
-$composite->addChecker(new EnchantChecker('pt_BR'));
 
-$composite->isValid('ok'); // true
+// Garante ortografia US (color vs colour) e capitalização (pronome 'I')
+$composite->addChecker(new AmericanEnglishRulesChecker());
+$composite->addChecker(new EnchantChecker('en_US'));
+
+$composite->isValid('color'); // true
+$composite->isValid('colour'); // false (rejeitado pelas regras US)
 ```
