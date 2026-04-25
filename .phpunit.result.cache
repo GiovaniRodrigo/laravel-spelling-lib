@@ -1,0 +1,1 @@
+{"version":2,"defects":[],"times":{"Giovani\\Spelling\\Tests\\SpellingTest::testCompositeReturnsTrueWhenAllCheckersReturnTrue":0.01,"Giovani\\Spelling\\Tests\\SpellingTest::testCompositeReturnsFalseWhenOneCheckerReturnsFalse":0.001,"Giovani\\Spelling\\Tests\\SpellingTest::testCompositeReturnsFalseWhenNoCheckers":0}}
