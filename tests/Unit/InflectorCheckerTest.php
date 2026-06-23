@@ -27,4 +27,10 @@ class InflectorCheckerTest extends TestCase
         
         $this->assertTrue($checker->isValid('test'));
     }
+
+    public function testReturnsEmptySuggestions(): void
+    {
+        $checker = new InflectorChecker();
+        $this->assertEquals([], $checker->getSuggestions('any'));
+    }
 }

@@ -1,12 +1,27 @@
 {
     "name": "giovani/spelling",
-    "description": "Spelling string in to your project",
+    "description": "PHP spell checking library with Composite Pattern — Brazilian Portuguese (pt_BR) and American English (en_US) rules, Enchant dictionary support, and custom word lists.",
     "type": "library",
     "license": "MIT",
-    "autoload": {
-        "psr-4": {
-            "Giovani\\Spelling\\": "src/"
-        }
+    "keywords": [
+        "spelling",
+        "spell-check",
+        "spell-checker",
+        "portuguese",
+        "pt-br",
+        "english",
+        "en-us",
+        "validation",
+        "nlp",
+        "composite-pattern",
+        "enchant",
+        "ortografia",
+        "reforma-ortografica"
+    ],
+    "homepage": "https://github.com/giovani/spelling",
+    "support": {
+        "issues": "https://github.com/giovani/spelling/issues",
+        "source": "https://github.com/giovani/spelling"
     },
     "authors": [
         {
@@ -16,10 +31,24 @@
     ],
     "require": {
         "php": "^8.1",
-        "ext-enchant": "*",
         "doctrine/inflector": "^2.0"
     },
     "require-dev": {
         "phpunit/phpunit": "^10.0"
-    }
+    },
+    "suggest": {
+        "ext-enchant": "Required by EnchantChecker for system-level dictionary support (Hunspell, Aspell)."
+    },
+    "autoload": {
+        "psr-4": {
+            "Giovani\\Spelling\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Giovani\\Spelling\\Tests\\": "tests/"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
 }

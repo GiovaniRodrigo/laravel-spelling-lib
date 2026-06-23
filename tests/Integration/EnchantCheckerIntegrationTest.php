@@ -35,4 +35,16 @@ class EnchantCheckerIntegrationTest extends TestCase
             $this->markTestSkipped('Dicionário pt_BR não disponível.');
         }
     }
+
+    public function testProvidesSuggestionsForMisspelledWord(): void
+    {
+        try {
+            $checker = new EnchantChecker('pt_BR');
+            $suggestions = $checker->getSuggestions('caza');
+            $this->assertIsArray($suggestions);
+            $this->assertContains('casa', $suggestions);
+        } catch (RuntimeException $e) {
+            $this->markTestSkipped('Dicionário pt_BR não disponível.');
+        }
+    }
 }

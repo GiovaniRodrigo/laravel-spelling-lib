@@ -22,4 +22,12 @@ class InflectorChecker implements SpellingCheckerInterface
     {
         return !empty($word) && mb_strlen($word) > 0;
     }
+
+    /**
+     * @inheritDoc
+     */
+    public function getSuggestions(string $word): array
+    {
+        return [];
+    }
 }

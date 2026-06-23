@@ -45,4 +45,14 @@ class AmericanEnglishRulesCheckerTest extends TestCase
         $this->assertTrue($this->checker->isValid('apple'));
         $this->assertTrue($this->checker->isValid('car'));
     }
+
+    public function testProvidesSuggestions(): void
+    {
+        $this->assertContains('color', $this->checker->getSuggestions('colour'));
+        $this->assertContains('center', $this->checker->getSuggestions('centre'));
+        $this->assertContains('organize', $this->checker->getSuggestions('organise'));
+        $this->assertContains('analyze', $this->checker->getSuggestions('analyse'));
+        $this->assertContains('I', $this->checker->getSuggestions('i'));
+        $this->assertContains('Monday', $this->checker->getSuggestions('monday'));
+    }
 }

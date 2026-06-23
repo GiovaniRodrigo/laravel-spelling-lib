@@ -12,9 +12,13 @@ $checker = SpellingFactory::createDefault();
 
 if ($checker->isValid('ideia')) { // true (pós-reforma)
     echo "Palavra válida!";
+} else {
+    $suggestions = $checker->getSuggestions('ideia');
+    echo "Você quis dizer: " . implode(', ', $suggestions);
 }
 
 $checker->isValid('idéia'); // false (rejeitado pelas regras gramaticais)
+echo "Sugestão para 'idéia': " . $checker->getSuggestions('idéia')[0]; // ideia
 ```
 
 ### Com Palavras Customizadas

@@ -33,4 +33,19 @@ class CompositeSpellingChecker implements SpellingCheckerInterface
 
         return true;
     }
+
+    /**
+     * @inheritDoc
+     */
+    public function getSuggestions(string $word): array
+    {
+        $allSuggestions = [];
+
+        foreach ($this->checkers as $checker) {
+            $suggestions = $checker->getSuggestions($word);
+            $allSuggestions = array_merge($allSuggestions, $suggestions);
+        }
+
+        return array_values(array_unique($allSuggestions));
+    }
 }

@@ -58,4 +58,23 @@ class CompositeSpellingCheckerTest extends TestCase
         $checker->method('isValid')->willReturn(true);
         $this->assertTrue($this->composite->isValid('teste'));
     }
+
+    public function testAggregatesSuggestionsFromAllCheckers(): void
+    {
+        $checker1 = $this->createMock(SpellingCheckerInterface::class);
+        $checker1->method('getSuggestions')->willReturn(['sugestão1', 'sugestão-comum']);
+
+        $checker2 = $this->createMock(SpellingCheckerInterface::class);
+        $checker2->method('getSuggestions')->willReturn(['sugestão2', 'sugestão-comum']);
+
+        $this->composite->addChecker($checker1);
+        $this->composite->addChecker($checker2);
+
+        $suggestions = $this->composite->getSuggestions('palavra');
+
+        $this->assertCount(3, $suggestions);
+        $this->assertContains('sugestão1', $suggestions);
+        $this->assertContains('sugestão2', $suggestions);
+        $this->assertContains('sugestão-comum', $suggestions);
+    }
 }

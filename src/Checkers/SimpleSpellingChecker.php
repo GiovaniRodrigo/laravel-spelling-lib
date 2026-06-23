@@ -31,4 +31,12 @@ class SimpleSpellingChecker implements SpellingCheckerInterface
     {
         return in_array(mb_strtolower($word), $this->words, true);
     }
+
+    /**
+     * @inheritDoc
+     */
+    public function getSuggestions(string $word): array
+    {
+        return [];
+    }
 }

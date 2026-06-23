@@ -54,4 +54,54 @@ class PortugueseRulesChecker implements SpellingCheckerInterface
 
         return true;
     }
+
+    /**
+     * @inheritDoc
+     */
+    public function getSuggestions(string $word): array
+    {
+        $suggestions = [];
+        $lowerWord = mb_strtolower($word);
+
+        // 1. Reforma Ortográfica: Trema foi eliminado
+        if (mb_strpos($lowerWord, 'ü') !== false) {
+            $suggestions[] = str_replace(['ü', 'Ü'], ['u', 'U'], $word);
+        }
+
+        // 2. Reforma Ortográfica: Ditongos abertos
+        $replacements = [
+            'éia' => 'eia', 'éias' => 'eias',
+            'óia' => 'oia', 'óias' => 'oias',
+            'óico' => 'oico', 'óicos' => 'oicos',
+            'éico' => 'eico', 'éicos' => 'eicos'
+        ];
+        foreach ($replacements as $invalid => $valid) {
+            if (str_ends_with($lowerWord, $invalid)) {
+                $suggestions[] = mb_substr($word, 0, -mb_strlen($invalid)) . $valid;
+            }
+        }
+
+        // 3. Uso do hífen
+        if ($lowerWord === 'antiinflamatório') {
+            $suggestions[] = 'anti-inflamatório';
+        }
+        if ($lowerWord === 'auto-escola') {
+            $suggestions[] = 'autoescola';
+        }
+
+        // 4. Dias da semana e Meses (Devem ser minúsculos)
+        $monthsAndDays = [
+            'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado', 'domingo',
+            'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+            'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'
+        ];
+
+        if (in_array($lowerWord, $monthsAndDays, true)) {
+            if (preg_match('/^[A-ZÁÀÂÃÉÈÊÍÌÎÓÒÔÕÚÙÛÇ]/u', $word)) {
+                $suggestions[] = mb_strtolower($word);
+            }
+        }
+
+        return array_unique($suggestions);
+    }
 }

@@ -23,4 +23,11 @@ class SimpleSpellingCheckerTest extends TestCase
         
         $this->assertTrue($checker->isValid('dinamico'));
     }
+
+    public function testReturnsEmptySuggestions(): void
+    {
+        $checker = new SimpleSpellingChecker(['PHP']);
+        $this->assertEquals([], $checker->getSuggestions('PHP'));
+        $this->assertEquals([], $checker->getSuggestions('Java'));
+    }
 }

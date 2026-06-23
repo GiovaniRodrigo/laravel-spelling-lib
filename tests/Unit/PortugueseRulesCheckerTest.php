@@ -53,4 +53,13 @@ class PortugueseRulesCheckerTest extends TestCase
         $this->assertTrue($this->checker->isValid('carro'));
         $this->assertTrue($this->checker->isValid('Brasil'));
     }
+
+    public function testProvidesSuggestions(): void
+    {
+        $this->assertContains('linguiça', $this->checker->getSuggestions('lingüiça'));
+        $this->assertContains('ideia', $this->checker->getSuggestions('idéia'));
+        $this->assertContains('anti-inflamatório', $this->checker->getSuggestions('antiinflamatório'));
+        $this->assertContains('autoescola', $this->checker->getSuggestions('auto-escola'));
+        $this->assertContains('janeiro', $this->checker->getSuggestions('Janeiro'));
+    }
 }

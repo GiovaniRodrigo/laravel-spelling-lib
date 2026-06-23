@@ -39,4 +39,14 @@ class EnchantChecker implements SpellingCheckerInterface
     {
         return enchant_dict_check($this->dictionary, $word);
     }
+
+    /**
+     * @inheritDoc
+     */
+    public function getSuggestions(string $word): array
+    {
+        $suggestions = enchant_dict_suggest($this->dictionary, $word);
+        
+        return is_array($suggestions) ? $suggestions : [];
+    }
 }
