@@ -5,6 +5,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [Unreleased]
+
+### Added
+- `PortugueseRulesChecker`: additional 1990 Orthographic Agreement accentuation rules — obsolete circumflex on "oo"/"eem" hiatus (vôo→voo, crêem→creem), obsolete differential accent on homograph pairs (pára→para, pêlo→pelo, pólo→polo, pêra→pera, côa→coa; `pôde`/`pôr` correctly kept), obsolete accent on stressed i/u after a diphthong (baiúca→baiuca, feiúra→feiura), and obsolete acute accent on u after g/q (apazigúe→apazigue).
+
+---
+
 ## [2.0.0] - 2026-06-23
 
 ### Changed

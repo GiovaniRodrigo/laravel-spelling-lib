@@ -62,4 +62,63 @@ class PortugueseRulesCheckerTest extends TestCase
         $this->assertContains('autoescola', $this->checker->getSuggestions('auto-escola'));
         $this->assertContains('janeiro', $this->checker->getSuggestions('Janeiro'));
     }
+
+    public function testRejectsObsoleteCircumflexOnOoAndEemHiatus(): void
+    {
+        $this->assertFalse($this->checker->isValid('vôo'));
+        $this->assertFalse($this->checker->isValid('enjôo'));
+        $this->assertFalse($this->checker->isValid('crêem'));
+        $this->assertFalse($this->checker->isValid('vêem'));
+
+        $this->assertTrue($this->checker->isValid('voo'));
+        $this->assertTrue($this->checker->isValid('enjoo'));
+        $this->assertTrue($this->checker->isValid('creem'));
+        $this->assertTrue($this->checker->isValid('veem'));
+    }
+
+    public function testRejectsObsoleteDifferentialAccent(): void
+    {
+        $this->assertFalse($this->checker->isValid('pára'));
+        $this->assertFalse($this->checker->isValid('pêlo'));
+        $this->assertFalse($this->checker->isValid('pêra'));
+        $this->assertFalse($this->checker->isValid('pólo'));
+        $this->assertFalse($this->checker->isValid('côa'));
+
+        $this->assertTrue($this->checker->isValid('para'));
+        $this->assertTrue($this->checker->isValid('pelo'));
+
+        // Acento diferencial mantido: distingue verbo de preposição/presente
+        $this->assertTrue($this->checker->isValid('pôde'));
+        $this->assertTrue($this->checker->isValid('pôr'));
+    }
+
+    public function testRejectsObsoleteAccentOnStressedIouAfterDiphthong(): void
+    {
+        $this->assertFalse($this->checker->isValid('baiúca'));
+        $this->assertFalse($this->checker->isValid('feiúra'));
+
+        $this->assertTrue($this->checker->isValid('baiuca'));
+        $this->assertTrue($this->checker->isValid('feiura'));
+    }
+
+    public function testRejectsObsoleteAcuteAccentAfterGuAndQu(): void
+    {
+        $this->assertFalse($this->checker->isValid('apazigúe'));
+        $this->assertFalse($this->checker->isValid('averigúe'));
+        $this->assertFalse($this->checker->isValid('enxagúe'));
+
+        $this->assertTrue($this->checker->isValid('apazigue'));
+        $this->assertTrue($this->checker->isValid('averigue'));
+        $this->assertTrue($this->checker->isValid('enxague'));
+    }
+
+    public function testProvidesAccentuationSuggestions(): void
+    {
+        $this->assertContains('voo', $this->checker->getSuggestions('vôo'));
+        $this->assertContains('creem', $this->checker->getSuggestions('crêem'));
+        $this->assertContains('para', $this->checker->getSuggestions('pára'));
+        $this->assertContains('pelo', $this->checker->getSuggestions('pêlo'));
+        $this->assertContains('baiuca', $this->checker->getSuggestions('baiúca'));
+        $this->assertContains('apazigue', $this->checker->getSuggestions('apazigúe'));
+    }
 }
